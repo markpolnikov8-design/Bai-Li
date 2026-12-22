@@ -1,0 +1,116 @@
+name: Build Li Bai APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Debug & Optional Release APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Check Gradle Wrapper availability
+        id: check-gradle
+        shell: bash
+        run: |
+          if [ -f "./gradlew" ] && [ -f "./gradle/wrapper/gradle-wrapper.jar" ]; then
+            chmod +x ./gradlew
+            echo "use_wrapper=true" >> "$GITHUB_OUTPUT"
+            echo "gradle_cmd=./gradlew" >> "$GITHUB_OUTPUT"
+            echo "Using repository Gradle Wrapper."
+          else
+            echo "use_wrapper=false" >> "$GITHUB_OUTPUT"
+            echo "gradle_cmd=gradle" >> "$GITHUB_OUTPUT"
+            echo "gradle-wrapper.jar not found; falling back to setup-gradle 9.3.1."
+          fi
+
+      - name: Setup Gradle (fallback 9.3.1 when wrapper JAR is absent)
+        if: steps.check-gradle.outputs.use_wrapper == 'false'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Setup Gradle Cache (with wrapper)
+        if: steps.check-gradle.outputs.use_wrapper == 'true'
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Debug APK
+        shell: bash
+        run: |
+          ${{ steps.check-gradle.outputs.gradle_cmd }} :app:assembleDebug --no-daemon
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/LiBai-v1.0.0-debug.apk
+
+      - name: Check Release Signing Secrets
+        id: signing
+        shell: bash
+        env:
+          HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+          HAS_STORE_PASS: ${{ secrets.KEYSTORE_PASSWORD != '' }}
+          HAS_ALIAS: ${{ secrets.KEY_ALIAS != '' }}
+          HAS_KEY_PASS: ${{ secrets.KEY_PASSWORD != '' }}
+        run: |
+          if [ "$HAS_KEYSTORE" = "true" ] && [ "$HAS_STORE_PASS" = "true" ] && [ "$HAS_ALIAS" = "true" ] && [ "$HAS_KEY_PASS" = "true" ]; then
+            echo "has_signing=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_signing=false" >> "$GITHUB_OUTPUT"
+            echo "Signing secrets not configured; skipping Release APK."
+          fi
+
+      - name: Build Signed Release APK
+        if: steps.signing.outputs.has_signing == 'true'
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          KEYSTORE_FILE="${RUNNER_TEMP}/release-keystore.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '\r\n' | base64 -d > "$KEYSTORE_FILE"
+          if [ "$KEY_ALIAS" != "upload" ]; then
+            keytool -changealias \
+              -keystore "$KEYSTORE_FILE" \
+              -storepass "$STORE_PASSWORD" \
+              -alias "$KEY_ALIAS" \
+              -destalias "upload" \
+              -keypass "$KEY_PASSWORD"
+          fi
+          KEYSTORE_PATH="$KEYSTORE_FILE" ${{ steps.check-gradle.outputs.gradle_cmd }} :app:assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk dist/LiBai-v1.0.0-release.apk
+
+      - name: Clean Up Decoded Keystore
+        if: always()
+        shell: bash
+        run: rm -f "${RUNNER_TEMP}/release-keystore.jks"
+
+      - name: Upload APK Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiBai-APK-v1.0.0
+          path: dist/*.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-${{ github.run_number }}
+          name: Li Bai v1.0.0 (Build #${{ github.run_number }})
+          files: dist/*.apk
+          generate_release_notes: true
