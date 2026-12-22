@@ -1,0 +1,45 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Light palette: Bamboo & Aged Xuan Paper
+val BambooBackground = Color(0xFFF3EBD8)
+val AgedXuanSurface = Color(0xFFEAE0C8)
+val IvoryXuanCard = Color(0xFFFAF5E8)
+val XuanBorder = Color(0xFFD6C7A9)
+val PineSootInk = Color(0xFF211E1A)
+val DilutedInk = Color(0xFF5D5549)
+val MutedWash = Color(0xFF8E8475)
+val CinnabarSeal = Color(0xFFB23A2E)
+val CeladonJade = Color(0xFF436B52)
+val MineralIndigo = Color(0xFF35526B)
+val OchreGold = Color(0xFF9B7732)
+val PlumInk = Color(0xFF6B3A5B)
+
+// Dark palette: Evening Scroll (Вечерний свиток)
+val InkstoneBackground = Color(0xFF1C1915)
+val InkstoneSurface = Color(0xFF26221C)
+val InkstoneCard = Color(0xFF2F2A23)
+val InkstoneBorder = Color(0xFF463E33)
+val WarmScrollInk = Color(0xFFE6DCC8)
+val WarmScrollMuted = Color(0xFFB5AA96)
+val WarmScrollWash = Color(0xFF847A6A)
+val CinnabarSealDark = Color(0xFFD45649)
+val CeladonJadeDark = Color(0xFF689779)
+val MineralIndigoDark = Color(0xFF6B91B2)
+val OchreGoldDark = Color(0xFFC8A04E)
+val PlumInkDark = Color(0xFFB578A0)
+
+// Tone colors (Light)
+val Tone1Light = Color(0xFFA94037)
+val Tone2Light = Color(0xFF467349)
+val Tone3Light = Color(0xFF35526B)
+val Tone4Light = Color(0xFF6B3A5B)
+val Tone5Light = Color(0xFF7A7164)
+
+// Tone colors (Dark)
+val Tone1Dark = Color(0xFFE06E63)
+val Tone2Dark = Color(0xFF7DB080)
+val Tone3Dark = Color(0xFF729BC2)
+val Tone4Dark = Color(0xFFC486AF)
+val Tone5Dark = Color(0xFF9C9283)

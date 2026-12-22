@@ -1,0 +1,6 @@
+{
+  "name": "Li Bai",
+  "description": "Приложение для изучения и запоминания китайской лексики (HSK 3.0) с русским переводом в эстетике китайской бумаги.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Cinnabar red seal stamp (印章) centered inside the 66dp safe zone -->
+    <path
+        android:fillColor="#B23A2E"
+        android:pathData="M31,26 L77,26 Q82,26 82,31 L82,77 Q82,82 77,82 L31,82 Q26,82 26,77 L26,31 Q26,26 31,26 Z" />
+
+    <!-- Subtle inner ivory seal border -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FAF5E8"
+        android:strokeAlpha="0.38"
+        android:strokeWidth="1.2"
+        android:pathData="M33,29.5 L75,29.5 Q78.5,29.5 78.5,33 L78.5,75 Q78.5,78.5 75,78.5 L33,78.5 Q29.5,78.5 29.5,75 L29.5,33 Q29.5,29.5 33,29.5 Z" />
+
+    <!-- Top character: 李 (wood 木 + child 子) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FAF5E8"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M41.5,37.2 L66.5,37.2 M54,32.5 L54,43.8 M54,37.2 L40.5,44.8 M54,37.2 L67.5,44.8 M46.5,45.2 L61.5,45.2 L54,48.2 L54,53.6 L50.2,52.2 M41.5,50 L66.5,50" />
+
+    <!-- Bottom character: 白 (sun/white seal script) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FAF5E8"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M54.5,55.8 L50.2,59.8 M44.5,60 L44.5,74.2 M44.5,60.2 L63.5,60.2 L63.5,74.2 M44.5,67 L63.5,67 M44.5,73.5 L63.5,73.5" />
+</vector>
